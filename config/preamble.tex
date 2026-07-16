@@ -1,0 +1,25 @@
+\usepackage[no-math]{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true,spelling=modern]{russian}
+\setotherlanguage{english}
+
+\usepackage{unicode-math}
+
+\unimathsetup{
+  mathbf=sym,
+  mathrm=sym,
+  mathsf=sym,
+}
+
+\setmainfont[Ligatures={Common,TeX},Scale=0.94]{IBM Plex Serif}
+\setromanfont[Ligatures={Common,TeX},Scale=0.94]{IBM Plex Serif}
+\setsansfont[Ligatures={Common,TeX},Scale=MatchLowercase,Scale=0.94]{IBM Plex Sans}
+\setmonofont[Scale=MatchLowercase,Scale=0.94,FakeStretch=0.9]{IBM Plex Mono}
+
+\setmathfont{STIX Two Math}
+
+\usepackage{physics-patch}
+% Нужно, если включена локаль, иначе какая-то беда
+% с сеткой на графиках см. 
+% https://asymptote.sourceforge.io/FAQ/section4.html#decsep
+%\usepackage{icomma}
