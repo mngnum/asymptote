@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../../Программирование/Asymptote/config"
+		},
+		{
+			"path": "../../../../Программирование/Asymptote/modules"
+		}
+	],
+	"settings": {}
+}

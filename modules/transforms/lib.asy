@@ -3,10 +3,10 @@
 triple[] orthogonal_triple(triple u) {
     triple e, v, w;
     u = unit(u);
-    if ( u.x <= u.y && u.x <= u.z) { e = (1, 0, 0); }
-    else if (u.y <= u.x && u.y <= u.z) { e = (0, 1, 0); }
+    if ( abs(u.x) <= abs(u.y) && abs(u.x) <= abs(u.z)) { e = (1, 0, 0); }
+    else if (abs(u.y) <= abs(u.x) && abs(u.y) <= abs(u.z)) { e = (0, 1, 0); }
     else { e = (0, 0, 1); }
-    v = unit(cross(u, e));
+    v = unit(cross(u, u+e));
     w = unit(cross(u, v));
     return new triple[] {u, v, w};
 }
@@ -20,7 +20,7 @@ triple operator cast(real[] v) {
   }
 }
 
-// Сравнение двух векторов с погрешностью
+// Покомпонентное сравнение двух векторов с погрешностью
 bool approx_equal (triple u, triple v, real tol=sqrt(realEpsilon)){
     bool test = true;
     test = test && (abs(u.x - v.x) <= tol);
@@ -38,7 +38,7 @@ real[][] skew(triple a) {
   };
 }
 
-// Тензорное произведение векторов
+// Тензорное произведение трехмерных векторов
 // или операторное произведение векторов, или диада Гиббса
 real[][] operator_product(triple a, triple b) {
   return new real[][] {

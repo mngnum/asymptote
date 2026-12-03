@@ -36,7 +36,7 @@ struct Plane {
   void operator init(triple p1, triple p2, triple p3) {
     assert(
       abs(orient(p1, p2, p3, (0, 0, 0))) >= sqrt(realEpsilon),
-      "Points are coplanar!" 
+      "Points are colinear!" 
     );
     this.u = p2 - p1; 
     this.v = p3 - p1;
@@ -66,6 +66,7 @@ struct Plane {
   void operator init(Line L) {
     this.n = L.vo;
     this.d = 0;
+    calc_uv();
   }
 
   Plane copy() {
@@ -149,11 +150,26 @@ struct Plane {
     return this;
   }
 
+  //  Параллельный перенос на вектор t*n, где t — действительное число
+  Plane translate(real t) {
+    // n не меняется
+    this.d = d - dot(this.n, t*n);
+    return this;
+  }
+
   // Вращение вокруг начала координат
   Plane rotate(triple a, real theta) {
     // d не меняется
     this.n = rodrigues(p=this.n, a=a, theta=theta);
     calc_uv();
+    return this;
+  }
+
+   // Вращение вокруг вектора нормали
+  Plane rotate(real theta) {
+    // d не меняется, n не меняется, но меняются u и v
+    this.u = rodrigues(p=this.u, a=this.n, theta=theta);
+    this.v = rodrigues(p=this.v, a=this.n, theta=theta);
     return this;
   }
 

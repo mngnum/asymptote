@@ -46,6 +46,15 @@ struct Vec4 {
     }
   }
 
+  // Конвертация массива проективных векторов в аффинные точки
+  autounravel triple[] operator cast (Vec4[] V) {
+    triple[] res;
+    for (Vec4 v : V) {
+      res.push((triple)v);
+    }
+    return res;
+  }
+
   // Конвертация triple в vec4
   autounravel Vec4 operator cast (triple v) {
     return Vec4(v);
@@ -252,7 +261,7 @@ struct Vec4 {
 }
 
 
-// Заменяем triple базисные векторы на Vec4
+// Базисные векторы типа Vec4
 Vec4 ex = Vec4(1, 0, 0, 0);
 Vec4 ey = Vec4(0, 1, 0, 0);
 Vec4 ez = Vec4(0, 0, 1, 0);

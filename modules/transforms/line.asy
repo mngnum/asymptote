@@ -10,7 +10,7 @@ struct Line {
     this.v = v;
     this.vo = vo;
     assert(
-      dot(v, vo) < sqrt(realEpsilon),
+      !approx_equal(v, vo),
       "The Plucker condition is not fulfilled!"
     );
     this.po = cross(v, vo) / abs2(v);
@@ -24,12 +24,16 @@ struct Line {
 
   void operator init (Vec4 p1, Vec4 p2) {
     assert(
-      abs(p1 - p2) < sqrt(realEpsilon),
+      !approx_equal(p1, p2),
       "Identical points are given!"
     );
     this.v = p1.w * p2.triple() - p2.w * p1.triple();
     this.vo = cross(p1.triple(), p2.triple());
     this.po = cross(this.v, this.vo) / abs2(this.v);
+  }
+
+  Line copy() {
+    return Line(this.v, this.vo);
   }
 
   autounravel Line Line_from_dir_and_point(triple v, triple po) {
@@ -113,6 +117,11 @@ struct Line {
       cross(this.v, this.vo) + dot(p, this.v)*this.v,
       dot(this.v, this.v)
     );
+  }
+
+  // Параметрическое уравнение прямой
+  triple get_point(real t) {
+    return this.project() + t * this.v;
   }
 
   // ----------------- Движения прямой ------------------------------------
@@ -219,6 +228,15 @@ Vec4 meet(Line L1, Line L2) {
   );
 }
 
+// Точки основания общего перпендикуляра двух прямых
+triple[] common_perpendicular(Line L1, Line L2) {
+  return new triple[] {
+    (cross(L1.vo, cross(L2.v, cross(L2.v, L1.v))) + dot(L2.vo, cross(L1.v, L2.v))*L1.v) / dot(cross(L1.v, L2.v), cross(L1.v, L2.v)),
+    (cross(L2.vo, cross(L1.v, cross(L1.v, L2.v))) + dot(L1.vo, cross(L2.v, L1.v))*L2.v) / dot(cross(L1.v, L2.v), cross(L1.v, L2.v))
+  };
+}
+
+
 // Формула Родрига для поворота точки вокруг произвольной оси A = {a|ao}
 triple rodrigues(triple p, Line A, real theta) {
   Line A = A.normalize();
@@ -239,7 +257,7 @@ real[][] screw(Line A, real theta, real thetao) {
 
 import three;
 // Рисуем прямую 
-void draw(Line L, real start=1, real end=1, real arrow_size=5, pen p=0.5+heavyred) {
+void draw(Line L, real start=-1, real end=1, real arrow_size=5, pen p=0.5+heavyred) {
   dot(L.po, p=p);
-  draw(L.po-start*L.v -- L.po+end*L.v, p=p, arrow=Arrow3(arrow_size));
+  draw(L.po+start*L.v -- L.po+end*L.v, p=p, arrow=Arrow3(arrow_size));
 }
