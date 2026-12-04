@@ -214,9 +214,15 @@ real distance(Line L1, Line L2) {
 real distance(Line L, triple p) {
   return L.distance(p);
 }
+real distance(triple p, Line L) {
+  return L.distance(p);
+}
 
 // проекция точки на прямую формула G.a
 Vec4 project(Line L, triple p) {
+  return L.project(p);
+}
+Vec4 project(triple p, Line L) {
   return L.project(p);
 }
 
